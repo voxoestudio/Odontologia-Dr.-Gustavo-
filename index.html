@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Gustavo Andrade | Especialista em Lentes de Contato Dental</title>
+    
+    <!-- Google Fonts: Poppins (Títulos) & Lato (Corpo) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS (via CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Configurações Personalizadas (Cores e Fontes) -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'clinic-blue': '#006CBA',
+                        'clinic-dark': '#004e8a',
+                        'premium-gray': '#D8DDE2',
+                        'silver': '#BCC6CF',
+                        'text-dark': '#2D3748',
+                    },
+                    fontFamily: {
+                        'sans': ['Lato', 'sans-serif'],
+                        'heading': ['Poppins', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        'hero-pattern': "linear-gradient(to right, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.7)), url('https://images.unsplash.com/photo-1629909613654-28e377c37b09?q=80&w=2068&auto=format&fit=crop')",
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Estilos adicionais para suavidade e detalhes */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .btn-primary {
+            @apply bg-clinic-blue text-white font-heading font-medium py-3 px-6 md:px-8 rounded-full shadow-lg hover:bg-clinic-dark transition-all duration-300 transform hover:-translate-y-1 text-sm md:text-base w-full md:w-auto inline-block text-center;
+        }
+
+        .btn-secondary {
+            @apply bg-white text-clinic-blue border-2 border-clinic-blue font-heading font-medium py-3 px-6 md:px-8 rounded-full hover:bg-gray-50 transition-all duration-300 text-sm md:text-base w-full md:w-auto inline-block text-center;
+        }
+
+        .card-hover {
+            @apply transition-all duration-300 hover:shadow-xl hover:-translate-y-2 border border-transparent hover:border-premium-gray;
+        }
+
+        /* Comparador Antes/Depois */
+        .comparison-container {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            border-radius: 1rem;
+        }
+        
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 30px; /* Menor em mobile */
+            height: 30px;
+            background: #006CBA;
+            cursor: pointer;
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 20;
+        }
+
+        @media (min-width: 768px) {
+            input[type="range"]::-webkit-slider-thumb {
+                width: 40px;
+                height: 40px;
+                border: 4px solid white;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-text-dark font-sans">
+
+    <!-- HEADER -->
+    <header class="fixed w-full top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-100 transition-all duration-300 shadow-sm" id="header">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 md:h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <div class="w-8 h-8 md:w-10 md:h-10 bg-clinic-blue rounded-lg flex items-center justify-center text-white">
+                        <i class="fa-solid fa-tooth text-lg md:text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="font-heading font-bold text-lg md:text-xl text-gray-800 leading-none">Dr. Gustavo</h1>
+                        <span class="text-[10px] md:text-xs text-gray-500 font-heading tracking-wider block">ODONTOLOGIA ESTÉTICA</span>
+                    </div>
+                </div>
+
+                <!-- Desktop Menu -->
+                <nav class="hidden md:flex space-x-6 lg:space-x-8 items-center">
+                    <a href="#inicio" class="text-gray-600 hover:text-clinic-blue font-medium transition-colors text-sm lg:text-base">Início</a>
+                    <a href="#procedimentos" class="text-gray-600 hover:text-clinic-blue font-medium transition-colors text-sm lg:text-base">Lentes de Contato</a>
+                    <a href="#resultados" class="text-gray-600 hover:text-clinic-blue font-medium transition-colors text-sm lg:text-base">Resultados</a>
+                    <a href="#sobre" class="text-gray-600 hover:text-clinic-blue font-medium transition-colors text-sm lg:text-base">Sobre</a>
+                    <a href="#contato" class="bg-clinic-blue text-white font-heading font-medium py-2 px-5 rounded-full hover:bg-clinic-dark transition-all duration-300 text-sm shadow-md">Agendar Consulta</a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-600 hover:text-clinic-blue focus:outline-none p-2">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 absolute w-full left-0 shadow-xl z-40 transition-all duration-300 ease-in-out">
+            <div class="px-4 pt-2 pb-6 space-y-1">
+                <a href="#inicio" class="block px-3 py-3 text-base font-medium text-gray-700 hover:bg-gray-50 hover:text-clinic-blue rounded-md border-b border-gray-50">Início</a>
+                <a href="#procedimentos" class="block px-3 py-3 text-base font-medium text-gray-700 hover:bg-gray-50 hover:text-clinic-blue rounded-md border-b border-gray-50">Lentes de Contato</a>
+                <a href="#resultados" class="block px-3 py-3 text-base font-medium text-gray-700 hover:bg-gray-50 hover:text-clinic-blue rounded-md border-b border-gray-50">Resultados</a>
+                <a href="#sobre" class="block px-3 py-3 text-base font-medium text-gray-700 hover:bg-gray-50 hover:text-clinic-blue rounded-md border-b border-gray-50">Sobre</a>
+                <div class="pt-4">
+                    <a href="#contato" class="block w-full text-center bg-clinic-blue text-white px-3 py-3 rounded-lg font-medium hover:bg-clinic-dark shadow-md">Agendar Consulta</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- DOBRA 1 — HERO -->
+    <section id="inicio" class="relative pt-24 pb-12 md:pt-28 md:pb-16 lg:pt-36 lg:pb-24 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+                <!-- Texto -->
+                <div class="space-y-6 md:space-y-8 animate-fade-in-up text-center lg:text-left order-2 lg:order-1">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-100 mx-auto lg:mx-0">
+                        <span class="w-2 h-2 rounded-full bg-clinic-blue"></span>
+                        <span class="text-clinic-blue text-xs md:text-sm font-semibold tracking-wide uppercase">Tecnologia Premium</span>
+                    </div>
+                    
+                    <h1 class="text-3xl md:text-5xl xl:text-6xl font-heading font-bold text-gray-900 leading-tight">
+                        O sorriso perfeito que você sempre quis está <span class="text-clinic-blue">mais perto do que imagina</span>.
+                    </h1>
+                    
+                    <p class="text-base md:text-lg text-gray-600 leading-relaxed max-w-xl mx-auto lg:mx-0">
+                        Lentes de contato dental com tecnologia moderna e um planejamento 100% personalizado para harmonizar sua face.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <a href="#contato" class="btn-primary">
+                            Agendar avaliação
+                        </a>
+                        <a href="#resultados" class="btn-secondary">
+                            Ver antes e depois
+                        </a>
+                    </div>
+
+                    <div class="pt-2 md:pt-6 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 md:gap-6 text-gray-500 text-sm">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-star text-yellow-400"></i>
+                            <span>5.0 (200+ avaliações)</span>
+                        </div>
+                        <div class="hidden sm:block w-1 h-1 bg-gray-300 rounded-full"></div>
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-shield-halved text-clinic-blue"></i>
+                            <span>Certificação Internacional</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Imagem -->
+                <div class="relative h-auto md:h-[500px] lg:h-[600px] flex items-center justify-center order-1 lg:order-2 mb-8 lg:mb-0">
+                    <!-- Background blobs (escondido em mobile muito pequeno para performance/limpeza) -->
+                    <div class="hidden sm:block absolute top-0 right-0 w-48 h-48 md:w-72 md:h-72 bg-blue-100 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob"></div>
+                    <div class="hidden sm:block absolute bottom-0 left-10 w-48 h-48 md:w-72 md:h-72 bg-gray-200 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob animation-delay-2000"></div>
+                    
+                    <!-- Main Image Container -->
+                    <div class="relative rounded-2xl md:rounded-[2.5rem] overflow-hidden shadow-2xl border-4 border-white transform rotate-1 hover:rotate-0 transition-all duration-500 w-full max-w-md lg:max-w-full mx-auto aspect-[4/5] md:aspect-auto h-full">
+                        <img src="https://voxoestudio.com.br/wp-content/uploads/2025/11/dentista-fazendo-um-check-up-no-paciente-scaled.jpg" alt="Sorriso perfeito com lentes de contato" class="w-full h-full object-cover">
+                        
+                        <!-- Floating Card -->
+                        <div class="absolute bottom-4 left-4 right-4 md:bottom-6 md:left-6 md:right-6 bg-white/95 backdrop-blur-sm p-3 md:p-4 rounded-xl md:rounded-2xl shadow-lg border border-gray-100">
+                            <div class="flex items-center gap-3 md:gap-4">
+                                <div class="bg-green-100 p-2 md:p-3 rounded-full text-green-600 flex-shrink-0">
+                                    <i class="fa-solid fa-check text-sm md:text-base"></i>
+                                </div>
+                                <div>
+                                    <p class="font-heading font-bold text-gray-800 text-sm md:text-base">Resultado Natural</p>
+                                    <p class="text-xs md:text-sm text-gray-500">Planejamento digital 3D</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DOBRA 2 — VANTAGENS -->
+    <section class="py-12 md:py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10 md:mb-16">
+                <span class="text-clinic-blue font-bold tracking-wider uppercase text-xs md:text-sm">Diferenciais</span>
+                <h2 class="text-2xl md:text-4xl font-heading font-bold text-gray-900 mt-2 px-2">Por que escolher nossas lentes?</h2>
+                <p class="text-gray-600 mt-4 max-w-2xl mx-auto text-sm md:text-base px-2">Seu sorriso com segurança, qualidade e responsabilidade.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+                <!-- Card 1 -->
+                <div class="bg-gray-50 p-6 md:p-8 rounded-2xl hover:bg-white hover:shadow-xl transition-all duration-300 border border-transparent hover:border-gray-100 group">
+                    <div class="w-12 h-12 md:w-14 md:h-14 bg-white rounded-xl flex items-center justify-center text-clinic-blue shadow-sm mb-4 md:mb-6 group-hover:bg-clinic-blue group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-clock text-xl md:text-2xl"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-lg md:text-xl mb-2 md:mb-3">Procedimento Rápido</h3>
+                    <p class="text-gray-600 leading-relaxed text-sm md:text-base">Protocolos otimizados para entregar seu novo sorriso em poucas sessões, sem longas esperas.</p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-gray-50 p-6 md:p-8 rounded-2xl hover:bg-white hover:shadow-xl transition-all duration-300 border border-transparent hover:border-gray-100 group">
+                    <div class="w-12 h-12 md:w-14 md:h-14 bg-white rounded-xl flex items-center justify-center text-clinic-blue shadow-sm mb-4 md:mb-6 group-hover:bg-clinic-blue group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-gem text-xl md:text-2xl"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-lg md:text-xl mb-2 md:mb-3">Naturalidade Absoluta</h3>
+                    <p class="text-gray-600 leading-relaxed text-sm md:text-base">Lentes ultrafinas com textura e translucidez idênticas ao esmalte natural. Imperceptíveis.</p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-gray-50 p-6 md:p-8 rounded-2xl hover:bg-white hover:shadow-xl transition-all duration-300 border border-transparent hover:border-gray-100 group">
+                    <div class="w-12 h-12 md:w-14 md:h-14 bg-white rounded-xl flex items-center justify-center text-clinic-blue shadow-sm mb-4 md:mb-6 group-hover:bg-clinic-blue group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-shield-cat text-xl md:text-2xl"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-lg md:text-xl mb-2 md:mb-3">Sem Desgaste Agressivo</h3>
+                    <p class="text-gray-600 leading-relaxed text-sm md:text-base">Técnica minimamente invasiva. Preservamos a estrutura do seu dente para garantir saúde.</p>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="bg-gray-50 p-6 md:p-8 rounded-2xl hover:bg-white hover:shadow-xl transition-all duration-300 border border-transparent hover:border-gray-100 group">
+                    <div class="w-12 h-12 md:w-14 md:h-14 bg-white rounded-xl flex items-center justify-center text-clinic-blue shadow-sm mb-4 md:mb-6 group-hover:bg-clinic-blue group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-infinity text-xl md:text-2xl"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-lg md:text-xl mb-2 md:mb-3">Alta Durabilidade</h3>
+                    <p class="text-gray-600 leading-relaxed text-sm md:text-base">Materiais cerâmicos de última geração que não mancham e mantêm o brilho por muitos anos.</p>
+                </div>
+
+                 <!-- Card 5 -->
+                 <div class="bg-gray-50 p-6 md:p-8 rounded-2xl hover:bg-white hover:shadow-xl transition-all duration-300 border border-transparent hover:border-gray-100 group md:col-span-2 lg:col-span-2">
+                    <div class="flex flex-col md:flex-row items-start md:items-center gap-4 md:gap-6">
+                        <div class="w-12 h-12 md:w-14 md:h-14 bg-white rounded-xl flex-shrink-0 flex items-center justify-center text-clinic-blue shadow-sm group-hover:bg-clinic-blue group-hover:text-white transition-colors">
+                            <i class="fa-solid fa-laptop-medical text-xl md:text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-heading font-bold text-lg md:text-xl mb-2 md:mb-3">Planejamento Digital do Sorriso</h3>
+                            <p class="text-gray-600 leading-relaxed text-sm md:text-base">Veja como seu sorriso vai ficar antes mesmo de começar. Utilizamos scanners intraorais e software 3D para desenhar cada detalhe.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-10 md:mt-12 text-center">
+                <a href="#procedimentos" class="text-clinic-blue font-bold hover:text-clinic-dark border-b-2 border-clinic-blue hover:border-clinic-dark transition-all pb-1 text-sm md:text-base">Saber mais sobre o procedimento <i class="fa-solid fa-arrow-right ml-2"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- DOBRA 3 — PROCEDIMENTOS -->
+    <section id="procedimentos" class="py-12 md:py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-8 md:mb-12 gap-6">
+                <div class="max-w-2xl text-center md:text-left">
+                    <h2 class="text-2xl md:text-4xl font-heading font-bold text-gray-900">Tratamentos estéticos completos</h2>
+                    <p class="text-gray-600 mt-2 md:mt-4 text-sm md:text-base">Além das lentes de contato, oferecemos um portfólio completo para harmonização do seu sorriso.</p>
+                </div>
+                <div class="w-full md:w-auto">
+                    <a href="#contato" class="btn-primary block md:inline-block">Quero valores e condições</a>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Service 1 (Featured) -->
+                <div class="md:col-span-2 relative h-64 md:h-80 rounded-2xl overflow-hidden group shadow-lg cursor-pointer">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent z-10"></div>
+                    <img src="https://voxoestudio.com.br/wp-content/uploads/2025/11/dentista-fazendo-um-check-up-no-paciente-1-scaled.jpg" alt="Lentes de Contato" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute bottom-4 left-4 md:bottom-6 md:left-6 z-20">
+                        <h3 class="text-xl md:text-2xl font-heading font-bold text-white mb-1 md:mb-2">Lentes de Contato Dental</h3>
+                        <p class="text-gray-200 text-sm md:text-base">Transformação completa de formato e cor.</p>
+                    </div>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-lg transition-all">
+                    <div class="w-10 h-10 md:w-12 md:h-12 bg-blue-50 rounded-full flex items-center justify-center text-clinic-blue mb-3 md:mb-4">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </div>
+                    <h3 class="text-lg md:text-xl font-heading font-bold text-gray-900 mb-2">Clareamento Profissional</h3>
+                    <p class="text-gray-600 text-sm">Tecnologia a laser para resultados rápidos e seguros.</p>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-lg transition-all">
+                    <div class="w-10 h-10 md:w-12 md:h-12 bg-blue-50 rounded-full flex items-center justify-center text-clinic-blue mb-3 md:mb-4">
+                        <i class="fa-solid fa-tooth"></i>
+                    </div>
+                    <h3 class="text-lg md:text-xl font-heading font-bold text-gray-900 mb-2">Restaurações Estéticas</h3>
+                    <p class="text-gray-600 text-sm">Resinas de alta performance imperceptíveis.</p>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-lg transition-all">
+                    <div class="w-10 h-10 md:w-12 md:h-12 bg-blue-50 rounded-full flex items-center justify-center text-clinic-blue mb-3 md:mb-4">
+                        <i class="fa-solid fa-arrows-left-right"></i>
+                    </div>
+                    <h3 class="text-lg md:text-xl font-heading font-bold text-gray-900 mb-2">Fechamento de Diastema</h3>
+                    <p class="text-gray-600 text-sm">Correção de espaços entre os dentes.</p>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-lg transition-all">
+                    <div class="w-10 h-10 md:w-12 md:h-12 bg-blue-50 rounded-full flex items-center justify-center text-clinic-blue mb-3 md:mb-4">
+                        <i class="fa-regular fa-face-smile"></i>
+                    </div>
+                    <h3 class="text-lg md:text-xl font-heading font-bold text-gray-900 mb-2">Harmonização Dental</h3>
+                    <p class="text-gray-600 text-sm">Equilíbrio perfeito entre dentes, gengiva e face.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DOBRA 4 — PROVA SOCIAL (Antes e Depois) -->
+    <section id="resultados" class="py-12 md:py-20 bg-white overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10 md:mb-16">
+                <span class="text-clinic-blue font-bold tracking-wider uppercase text-xs md:text-sm">Portfólio</span>
+                <h2 class="text-2xl md:text-4xl font-heading font-bold text-gray-900 mt-2">Resultados reais</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+                <!-- Comparador Interativo -->
+                <div class="relative w-full max-w-[600px] mx-auto shadow-2xl rounded-2xl overflow-hidden border-4 md:border-8 border-white">
+                    <div class="relative w-full h-64 sm:h-80 md:h-[400px] group">
+                        <!-- Imagem Depois (Background) -->
+                        <div class="absolute inset-0 w-full h-full bg-cover bg-center" style="background-image: url('https://voxoestudio.com.br/wp-content/uploads/2025/11/pexels-kasim-h-472764614-16212691.jpg');">
+                            <span class="absolute top-2 right-2 md:top-4 md:right-4 bg-clinic-blue text-white text-[10px] md:text-xs px-2 py-1 md:px-3 rounded-full font-bold z-10 shadow-sm">DEPOIS</span>
+                        </div>
+                        
+                        <!-- Imagem Antes (Overlay) -->
+                        <div id="before-image" class="absolute inset-0 w-1/2 h-full bg-cover bg-center border-r-2 md:border-r-4 border-white" style="background-image: url('https://voxoestudio.com.br/wp-content/uploads/2025/11/pexels-karola-g-6627519-scaled.jpg'); filter: grayscale(50%);">
+                            <span class="absolute top-2 left-2 md:top-4 md:left-4 bg-gray-600 text-white text-[10px] md:text-xs px-2 py-1 md:px-3 rounded-full font-bold z-10 shadow-sm">ANTES</span>
+                        </div>
+
+                        <!-- Slider Input -->
+                        <input type="range" min="0" max="100" value="50" class="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize z-30 touch-none" id="slider" oninput="moveSlider(this.value)">
+                        
+                        <!-- Linha visual do slider -->
+                        <div id="slider-line" class="absolute top-0 bottom-0 left-1/2 w-0.5 md:w-1 bg-white z-20 pointer-events-none flex items-center justify-center">
+                            <div class="w-6 h-6 md:w-8 md:h-8 bg-white rounded-full shadow-lg flex items-center justify-center text-clinic-blue">
+                                <i class="fa-solid fa-arrows-left-right text-[10px] md:text-xs"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-gray-100 p-2 text-center text-xs text-gray-500 md:hidden">
+                        Arraste para comparar
+                    </div>
+                </div>
+
+                <!-- Depoimentos -->
+                <div class="space-y-6 md:space-y-8">
+                    <div class="bg-gray-50 p-6 md:p-8 rounded-2xl border border-gray-100 relative">
+                        <i class="fa-solid fa-quote-right absolute top-4 right-4 md:top-6 md:right-6 text-2xl md:text-4xl text-gray-200"></i>
+                        <div class="flex items-center gap-3 md:gap-4 mb-3 md:mb-4">
+                            <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Paciente" class="w-10 h-10 md:w-12 md:h-12 rounded-full border-2 border-white shadow-sm">
+                            <div>
+                                <h4 class="font-bold text-gray-900 text-sm md:text-base">Mariana Costa</h4>
+                                <div class="text-yellow-400 text-xs">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 italic text-sm md:text-base">"Minha autoestima mudou completamente. O Dr. Gustavo foi super atencioso e o planejamento digital me deixou segura para fazer o procedimento. As lentes ficaram super naturais!"</p>
+                    </div>
+
+                    <div class="bg-gray-50 p-6 md:p-8 rounded-2xl border border-gray-100 relative hidden md:block">
+                        <i class="fa-solid fa-quote-right absolute top-6 right-6 text-4xl text-gray-200"></i>
+                        <div class="flex items-center gap-4 mb-4">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Paciente" class="w-12 h-12 rounded-full border-2 border-white shadow-sm">
+                            <div>
+                                <h4 class="font-bold text-gray-900">Ricardo Alves</h4>
+                                <div class="text-yellow-400 text-xs">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 italic">"Profissionalismo impecável. O consultório é moderno e o resultado final superou minhas expectativas. Recomendo de olhos fechados."</p>
+                    </div>
+                    
+                    <div class="mt-8 text-center md:text-left">
+                        <a href="#contato" class="text-clinic-blue font-bold flex items-center justify-center md:justify-start gap-2 hover:gap-4 transition-all text-sm md:text-base">Ver galeria completa <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DOBRA 5 — SOBRE O DENTISTA -->
+    <section id="sobre" class="py-12 md:py-20 bg-clinic-blue text-white relative overflow-hidden">
+        <!-- Decoration -->
+        <div class="absolute top-0 right-0 w-64 h-64 md:w-96 md:h-96 bg-white opacity-5 rounded-full blur-3xl transform translate-x-1/2 -translate-y-1/2"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+                <!-- Imagens com tamanhos iguais -->
+                <div class="order-2 lg:order-1 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3 gap-4">
+                    <img src="https://voxoestudio.com.br/wp-content/uploads/2025/11/dentista-fazendo-um-check-up-no-paciente-4-scaled.jpg" alt="Dr. Gustavo Andrade Atendendo" class="rounded-2xl shadow-lg border-2 border-white/20 w-full h-64 lg:h-56 xl:h-64 object-cover hover:scale-105 transition-transform duration-500">
+                    
+                    <img src="https://voxoestudio.com.br/wp-content/uploads/2025/11/dentista-fazendo-um-check-up-no-paciente-2-scaled.jpg" alt="Detalhe do atendimento" class="rounded-2xl shadow-lg border-2 border-white/20 w-full h-64 lg:h-56 xl:h-64 object-cover hover:scale-105 transition-transform duration-500">
+                    
+                    <!-- Em mobile/tablet fica em grid de 2 ou 1, no desktop full vira grid de 3 ou escondemos o 3 se quebrar o layout, mas aqui vou deixar visível e forçar o grid para acomodar -->
+                    <img src="https://voxoestudio.com.br/wp-content/uploads/2025/11/dentista-fazendo-um-check-up-no-paciente-3-scaled.jpg" alt="Clínica Odontológica" class="rounded-2xl shadow-lg border-2 border-white/20 w-full h-64 lg:h-56 xl:h-64 object-cover hover:scale-105 transition-transform duration-500 sm:col-span-2 md:col-span-1 lg:col-span-2 xl:col-span-1">
+                </div>
+                
+                <div class="order-1 lg:order-2 space-y-4 md:space-y-6">
+                    <span class="inline-block py-1 px-3 rounded bg-white/10 text-white text-[10px] md:text-sm tracking-wider font-semibold border border-white/20">ESPECIALISTA EM ESTÉTICA</span>
+                    <h2 class="text-2xl md:text-4xl lg:text-5xl font-heading font-bold leading-tight">Conheça o especialista responsável pelo seu sorriso</h2>
+                    
+                    <div class="h-1 w-12 md:w-20 bg-white opacity-50"></div>
+                    
+                    <h3 class="text-xl md:text-2xl font-bold">Dr. Gustavo Andrade</h3>
+                    <p class="text-blue-100 text-sm md:text-lg leading-relaxed">
+                        Especialista em odontologia estética, com mais de 10 anos de experiência clínica e centenas de sorrisos transformados. Membro da Sociedade Brasileira de Odontologia Estética, Dr. Gustavo une técnica apurada, tecnologia de ponta e uma visão artística para criar sorrisos únicos.
+                    </p>
+
+                    <ul class="space-y-2 md:space-y-3 mt-4 md:mt-6 text-sm md:text-base">
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-check-circle text-blue-300"></i>
+                            <span>Pós-graduado em Prótese Dentária</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-check-circle text-blue-300"></i>
+                            <span>Speaker de marcas internacionais</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-check-circle text-blue-300"></i>
+                            <span>Foco em odontologia minimamente invasiva</span>
+                        </li>
+                    </ul>
+
+                    <div class="pt-6 md:pt-8 text-center md:text-left">
+                        <a href="#contato" class="bg-white text-clinic-blue py-3 px-8 rounded-full font-bold hover:bg-gray-100 transition-colors shadow-lg inline-block w-full md:w-auto text-center">Falar com a equipe</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DOBRA 6 — OFERTA FINAL -->
+    <section id="contato" class="py-12 md:py-20 bg-gray-50">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-2xl md:rounded-3xl shadow-xl overflow-hidden border border-gray-100">
+                <div class="p-6 md:p-12 text-center">
+                    <h2 class="text-2xl md:text-4xl font-heading font-bold text-gray-900 mb-3 md:mb-4">Transforme seu sorriso hoje</h2>
+                    <p class="text-base md:text-lg text-gray-600 mb-6 md:mb-8 max-w-2xl mx-auto">Agende sua consulta e receba um planejamento digital exclusivo para visualizar o resultado final.</p>
+                    
+                    <form class="max-w-md mx-auto space-y-4 mb-6 md:mb-8 text-left">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-gray-700 mb-1">Nome Completo</label>
+                            <input type="text" id="name" class="w-full px-4 py-3 rounded-lg bg-gray-50 border border-gray-200 focus:border-clinic-blue focus:ring-1 focus:ring-clinic-blue outline-none transition-all" placeholder="Seu nome">
+                        </div>
+                        <div>
+                            <label for="phone" class="block text-sm font-medium text-gray-700 mb-1">WhatsApp</label>
+                            <input type="tel" id="phone" class="w-full px-4 py-3 rounded-lg bg-gray-50 border border-gray-200 focus:border-clinic-blue focus:ring-1 focus:ring-clinic-blue outline-none transition-all" placeholder="(00) 00000-0000">
+                        </div>
+                        <button type="button" onclick="alert('Obrigado pelo interesse! Nossa equipe entrará em contato em breve.')" class="w-full btn-primary text-lg shadow-xl hover:shadow-2xl mt-2 py-4">
+                            Quero agendar agora
+                        </button>
+                    </form>
+                    
+                    <p class="text-xs text-gray-400 flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-lock"></i> Seus dados estão seguros.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-text-dark text-gray-400 py-8 md:py-12 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="col-span-1 md:col-span-2 text-center md:text-left">
+                    <div class="flex items-center justify-center md:justify-start gap-2 mb-4 text-white">
+                        <i class="fa-solid fa-tooth text-xl text-clinic-blue"></i>
+                        <span class="font-heading font-bold text-xl">Dr. Gustavo Andrade</span>
+                    </div>
+                    <p class="text-sm leading-relaxed max-w-xs mx-auto md:mx-0">
+                        Odontologia estética de alto padrão focada em transformar sorrisos e vidas com ética, tecnologia e humanização.
+                    </p>
+                </div>
+                
+                <div class="text-center md:text-left">
+                    <h3 class="text-white font-bold mb-4">Contato</h3>
+                    <ul class="space-y-2 text-sm inline-block md:block text-left">
+                        <li class="flex items-center gap-2"><i class="fa-brands fa-whatsapp text-green-500"></i> (11) 99999-9999</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-phone"></i> (11) 3333-3333</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-envelope"></i> contato@drgustavo.com.br</li>
+                    </ul>
+                </div>
+
+                <div class="text-center md:text-left">
+                    <h3 class="text-white font-bold mb-4">Endereço</h3>
+                    <p class="text-sm">
+                        Av. Paulista, 1000 - Sala 102<br>
+                        Bela Vista, São Paulo - SP<br>
+                        CEP: 01310-100
+                    </p>
+                    <div class="flex justify-center md:justify-start gap-4 mt-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="fa-brands fa-instagram text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="fa-brands fa-facebook text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="fa-brands fa-linkedin text-xl"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 md:mt-12 pt-8 text-center text-xs">
+                <p>&copy; 2023 Dr. Gustavo Andrade Odontologia. Todos os direitos reservados.</p>
+                <p class="mt-2">CNPJ: 00.000.000/0001-00 | Resp. Técnico: Dr. Gustavo Andrade CRO/SP 00000</p>
+                <p class="mt-4 text-gray-600">
+                    Desenvolvido por <a href="https://wa.me/559992232474" target="_blank" class="text-gray-500 hover:text-white transition-colors font-bold">VOXO ESTÚDIO</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Menu Mobile Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        let isMenuOpen = false;
+
+        btn.addEventListener('click', () => {
+            isMenuOpen = !isMenuOpen;
+            if (isMenuOpen) {
+                menu.classList.remove('hidden');
+            } else {
+                menu.classList.add('hidden');
+            }
+        });
+
+        // Fechar menu ao clicar em um link
+        menu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                isMenuOpen = false;
+                menu.classList.add('hidden');
+            });
+        });
+
+        // Header Sombra ao rolar
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 10) {
+                header.classList.add('shadow-md');
+            } else {
+                header.classList.remove('shadow-md');
+            }
+        });
+
+        // Lógica do Slider Antes e Depois
+        function moveSlider(val) {
+            const beforeImage = document.getElementById('before-image');
+            const sliderLine = document.getElementById('slider-line');
+            
+            beforeImage.style.width = val + "%";
+            sliderLine.style.left = val + "%";
+        }
+
+        // Animação de entrada suave (Fade In Up)
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    entry.target.classList.remove('opacity-0', 'translate-y-10');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // Aplicar observador aos cards e seções
+        document.querySelectorAll('section > div').forEach(el => {
+            el.classList.add('transition-all', 'duration-1000', 'opacity-0', 'translate-y-10');
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
